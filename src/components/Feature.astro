@@ -1,0 +1,42 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+type Row = { icon: IconName; label: string; note?: string; plus?: boolean };
+
+type Props = {
+  id: string;
+  title: string;
+  shot: string;
+  alt: string;
+  tint: string;
+  flip?: boolean;
+  rows?: Row[];
+};
+
+const { id, title, shot, alt, tint, flip = false, rows = [] } = Astro.props;
+---
+
+<section class:list={["feature wrap", flip && "flip"]} id={id} aria-labelledby={`${id}-title`}>
+  <div class="feature-copy">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <p><slot /></p>
+    {rows.length > 0 && (
+      <ul class="rows">
+        {rows.map((row) => (
+          <li>
+            <Icon name={row.icon} />
+            {row.label}
+            {row.note && <span class="note">{row.note}</span>}
+            {row.plus && <span class="plus-tag">Buff+</span>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <div class="shot-stage" style={`--tint: var(${tint})`}>
+    <picture>
+      <source srcset={shot.replace(".webp", "-dark.webp")} media="(prefers-color-scheme: dark)" />
+      <img class="phone" src={shot} alt={alt} width="880" height="1820" loading="lazy" decoding="async" />
+    </picture>
+  </div>
+</section>

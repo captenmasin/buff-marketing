@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import Wordmark from "../components/Wordmark.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 
 const supportEmail = "mailto:support@usebuff.app";
 
@@ -16,55 +17,36 @@ type Props = {
   }>;
 };
 
-const {
-  title,
-  description,
-  heading,
-  summary,
-  contactIntro,
-  sections,
-} = Astro.props;
+const { title, description, heading, summary, contactIntro, sections } = Astro.props;
 
-const isPrivacy = heading === "Privacy Policy";
-const isTerms = heading === "Terms of Service";
-const isSupport = heading === "Support";
 ---
 
-<BaseLayout title={title} description={description} bodyClass="legal-body antialiased" themeColor="#b6ff51">
-    <main id="main">
-      <header class="legal-head">
-        <a href="/" aria-label="Buff home">
-          <Wordmark tone="acid" />
-        </a>
-        <nav class="legal-nav">
-          <a href="/privacy" aria-current={isPrivacy ? "page" : undefined}>Privacy</a>
-          <a href="/terms" aria-current={isTerms ? "page" : undefined}>Terms</a>
-          <a href="/support" aria-current={isSupport ? "page" : undefined}>Support</a>
-        </nav>
-      </header>
+<BaseLayout title={title} description={description}>
+  <SiteHeader />
 
-      <article class="legal-article">
-        <h1>{heading}</h1>
-        <p class="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">
-          {summary}
-        </p>
+  <main id="main" class="sheet">
+    <article class="legal-article">
+      <h1>{heading}</h1>
+      <p class="legal-summary">{summary}</p>
 
-        <div class="mt-12">
-          {sections.map((section) => (
-            <section class="legal-section">
-              <h2>{section.title}</h2>
-              <p class="mt-3 max-w-3xl text-lg leading-8 text-ink-soft">{section.body}</p>
-            </section>
-          ))}
-        </div>
+      <div class="legal-sections">
+        {sections.map((section) => (
+          <section class="legal-section">
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+          </section>
+        ))}
 
-        <section class="legal-section mt-4">
+        <section class="legal-section">
           <h2>Contact</h2>
-          <p class="mt-3 max-w-3xl text-lg leading-8 text-ink-soft">
+          <p>
             {contactIntro}
-            <a class="font-semibold text-night underline decoration-2 underline-offset-4" href={supportEmail}>support@usebuff.app</a>.
+            <a href={supportEmail}>support@usebuff.app</a>.
           </p>
         </section>
-      </article>
-    </main>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter compact />
 </BaseLayout>

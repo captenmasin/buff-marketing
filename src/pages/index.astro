@@ -3,45 +3,202 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import StoreBadges from "../components/StoreBadges.astro";
-import { heading, lede } from "../lib/site.ts";
+import Feature from "../components/Feature.astro";
+import Icon from "../components/Icon.astro";
+import { appStore, description, heading, lede, origin, play } from "../lib/site.ts";
 
-const shots = [
-  { src: "/screenshots/today.png", alt: "Buff Today with calorie ring, macros, and meals.", crop: "top" },
-  { src: "/screenshots/meals.png", alt: "Buff food search with previous meals.", crop: "top" },
-  { src: "/screenshots/add.png", alt: "Buff Add sheet with Search, Scan, Photo, Custom, Recipe, and Workout.", crop: "end" },
-  { src: "/screenshots/weekly.png", alt: "Buff Weekly roundup with calorie average and macros.", crop: "top" },
-];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+      name: "Buff",
+      url: `${origin}/`,
+      publisher: { "@id": `${origin}/#organization` },
+      about: { "@id": `${origin}/#app` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${origin}/#organization`,
+      name: "SpacemanCodes LTD",
+      url: "https://spacemancodes.com/",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${origin}/#app`,
+      name: "Buff",
+      url: `${origin}/`,
+      description,
+      applicationCategory: "HealthApplication",
+      operatingSystem: ["iOS", "Android"],
+      downloadUrl: [appStore, play],
+      offers: { "@type": "Offer", price: 0 },
+      publisher: { "@id": `${origin}/#organization` },
+    },
+  ],
+};
+
+const tiles = [
+  { icon: "bell", title: "Meal and supplement reminders", body: "Set reminder times for meals and supplements, and choose which days they repeat." },
+  { icon: "wifi-slash", title: "Offline barcode scanning", body: "Download your country's barcode data to scan food without an internet connection." },
+  { icon: "robot", title: "Connected assistants", body: "Connect ChatGPT, Claude or Gemini. Manage their access in Buff's settings." },
+  { icon: "moon", title: "Light and dark mode", body: "Match your device's appearance or choose a theme in Buff." },
+  { icon: "device-tablet", title: "Phone and tablet", body: "On tablets, view your daily totals and food diary side by side." },
+  { icon: "shield-check", title: "Data controls", body: "Export or delete your data, and manage connections to health apps and assistants." },
+] as const;
+
 ---
 
 <BaseLayout
-  title="Buff. The simple calorie and workout log"
-  description="Buff is a nutrition tracker for iOS and Android. Log meals with search, barcode scanning, or photo estimates. Track calories, macros, workouts, and progress."
-  themeColor="#f5f6f6"
+  title="Buff — Track calories, macros and workouts"
+  description={description}
 >
-  <div class="wrap">
-    <SiteHeader showStores />
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+  <SiteHeader />
 
-    <main id="main">
-      <section class="intro">
-        <h1>{heading}</h1>
-        <p>{lede}</p>
-      </section>
+  <main id="main" class="sheet">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">{heading}</h1>
+      <p class="lede">{lede}</p>
+      <StoreBadges />
+      <p class="hero-note">Free on iPhone, iPad and Android. Buff+ adds AI meal analysis.</p>
 
-      <section class="film" aria-label="Buff screens">
-        <div class="film-row">
-          {shots.map((shot) => (
-            <figure class:list={["shot", shot.crop === "end" && "end"]}>
-              <img src={shot.src} alt={shot.alt} width="780" height="1688" />
-            </figure>
-          ))}
-        </div>
-      </section>
+      <div class="stage">
+        <picture>
+          <source srcset="/screenshots/duo-dark.webp" media="(prefers-color-scheme: dark)" />
+          <img
+            class="stage-duo"
+            src="/screenshots/duo.webp"
+            alt="Buff's daily calorie and macro totals beside the food diary on a wide screen."
+            width="1800"
+            height="1286"
+            fetchpriority="high"
+          />
+        </picture>
+        <picture>
+          <source srcset="/screenshots/today-dark.webp" media="(prefers-color-scheme: dark)" />
+          <img
+            class="stage-phone phone"
+            src="/screenshots/today.webp"
+            alt="Buff Today screen on iPhone."
+            width="880"
+            height="1820"
+          />
+        </picture>
+      </div>
+    </section>
 
-      <section class="close">
-        <StoreBadges />
-      </section>
-    </main>
+    <Feature
+      id="today"
+      title="Your daily calories and macros"
+      shot="/screenshots/today.webp"
+      alt="Buff Today screen: 1,072 kcal logged, 1,643 left, with protein, carbs and fat bars and the day's meals."
+      tint="--acid-soft"
+    >
+      See how much you've eaten and how many calories remain against your daily target.
+      Track protein, carbs and fat alongside each day's meals.
+    </Feature>
 
-    <SiteFooter />
-  </div>
+    <Feature
+      id="weekly"
+      title="Review your week"
+      shot="/screenshots/weekly.webp"
+      alt="Buff Weekly roundup: 1,842 kcal daily average, a bar for each day, and macro averages."
+      tint="--warm-soft"
+      flip
+    >
+      Compare your average daily calories with your target. The weekly roundup also shows days logged,
+      calories burned and average protein, carbs and fat.
+    </Feature>
+
+    <Feature
+      id="log"
+      title="Search, scan or save a meal"
+      shot="/screenshots/add.webp"
+      alt="Buff Add food sheet with search, barcode scan, custom food, meal photo, nutrition label and recent foods."
+      tint="--violet-soft"
+      rows={[
+        { icon: "magnifying-glass", label: "Search food and drinks", note: "Works offline" },
+        { icon: "barcode", label: "Scan a barcode", note: "Offline packs by country" },
+        { icon: "pencil-simple", label: "Custom foods and recipes" },
+        { icon: "camera", label: "Estimate from a meal photo", plus: true },
+        { icon: "table", label: "Scan a nutrition label", plus: true },
+      ]}
+    >
+      Search for a food, scan its barcode or enter the nutrition details yourself.
+      Reuse recent foods and saved recipes when you eat them again.
+    </Feature>
+
+    <Feature
+      id="workouts"
+      title="Import or log your workouts"
+      shot="/screenshots/workouts.webp"
+      alt="Buff Workouts screen: 515 kcal burned over 105 minutes across a walk, leg day and a mobility session."
+      tint="--green-soft"
+      flip
+      rows={[
+        { icon: "heartbeat", label: "Apple Health and Health Connect", note: "Automatic" },
+        { icon: "barbell", label: "Strength, cardio, yoga and more" },
+        { icon: "chart-bar", label: "Effort, start time and duration" },
+      ]}
+    >
+      Import sessions from Apple Health or Health Connect, or add them in Buff.
+      Calories burned are added to your daily calorie target.
+    </Feature>
+
+    <Feature
+      id="progress"
+      title="Track weight and measurements"
+      shot="/screenshots/progress.webp"
+      alt="Buff Progress screen: weight 81.1 kg, body fat 20.3%, and a 30-day weight chart trending down."
+      tint="--blue-soft"
+      rows={[
+        { icon: "scales", label: "Weight and body fat trends" },
+        { icon: "ruler", label: "Chest, waist, hips, arm and thigh" },
+        { icon: "image", label: "Progress photos, side by side" },
+      ]}
+    >
+      Record your weight, body fat and body measurements, and compare progress photos.
+      Choose kilograms, pounds, or stones and pounds for your weight entries.
+    </Feature>
+
+    <section class="more wrap" id="extras" aria-labelledby="extras-title">
+      <div class="section-head">
+        <h2 id="extras-title">Offline logging and app settings</h2>
+      </div>
+      <div class="tiles">
+        {tiles.map((tile) => (
+          <div class="tile">
+            <span class="tile-icon"><Icon name={tile.icon} /></span>
+            <h3>{tile.title}</h3>
+            <p>{tile.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="plus wrap" id="plus" aria-labelledby="plus-title">
+      <div>
+        <h2 id="plus-title">Scan meals and labels with Buff+</h2>
+        <p>Use a meal photo to estimate calories and macros, or scan the nutrition label on a package. Review the results and adjust the details before saving to your diary.</p>
+      </div>
+      <div>
+        <ul>
+          <li><Icon name="check" /> Meal photo analysis with follow-up questions</li>
+          <li><Icon name="check" /> Nutrition label scanning</li>
+          <li><Icon name="check" /> No ads</li>
+        </ul>
+        <p class="fine">Subscribe in the app. Manage or cancel any time through the App Store or Google Play.</p>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter>
+    <section class="get" id="get" aria-labelledby="get-title">
+      <h2 id="get-title">Download Buff</h2>
+      <StoreBadges />
+    </section>
+  </SiteFooter>
+
 </BaseLayout>

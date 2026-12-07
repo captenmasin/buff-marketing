@@ -4,21 +4,24 @@ import "../styles/global.css";
 type Props = {
     title: string;
     description: string;
-    bodyClass?: string;
     robots?: string;
-    themeColor?: string;
 };
 
 const {
     title,
     description,
-    bodyClass = "text-night antialiased",
     robots,
-    themeColor = "#b6ff51",
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
-const ogImage = new URL("/og.png", Astro.url.origin).href;
+const pageImages: Record<string, string> = {
+    "/support": "support",
+    "/privacy": "privacy",
+    "/terms": "terms",
+};
+const imageName = pageImages[Astro.url.pathname.replace(/\/$/, "")] ?? "home";
+const ogImage = new URL(`/og/${imageName}.png`, canonical).href;
+const ogImageAlt = `${title}, with Buff's daily calorie and weight progress screens.`;
 ---
 
 <html lang="en">
@@ -29,28 +32,35 @@ const ogImage = new URL("/og.png", Astro.url.origin).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <link rel="sitemap" href="/sitemap-index.xml"/>
     <link rel="canonical" href={canonical}/>
-    <meta name="viewport" content="width=device-width"/>
-    <meta name="color-scheme" content="light"/>
-    <meta name="theme-color" content={themeColor}/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="color-scheme" content="light dark"/>
+    <meta name="theme-color" content="#b6ff51" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
     {robots &&
             <meta name="robots" content={robots}/>}
     <meta name="description" content={description}/>
     <meta property="og:title" content={title}/>
+    <meta property="og:site_name" content="Buff"/>
     <meta property="og:description" content={description}/>
     <meta property="og:image" content={ogImage}/>
+    <meta property="og:image:type" content="image/png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content={ogImageAlt}/>
     <meta property="og:type" content="website"/>
     <meta property="og:url" content={canonical}/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content={title}/>
     <meta name="twitter:description" content={description}/>
     <meta name="twitter:image" content={ogImage}/>
+    <meta name="twitter:image:alt" content={ogImageAlt}/>
     <title>{title}</title>
     <script defer src="https://api.pirsch.io/pa.js"
             id="pianjs"
             data-code="bBpEAMZ9cGeCEytTH62FNyd8tk2JzPcW"></script>
     <slot name="head"/>
 </head>
-<body class={bodyClass}>
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <slot/>
 </body>
