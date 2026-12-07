@@ -14,6 +14,9 @@
     --green-soft: #e0f8ed;
     --blue-soft: #e5f3fb;
     --warm-soft: #fbf3dc;
+    --plus-background: #f4f2ff;
+    --plus-copy: rgb(15 17 37 / 0.68);
+    --plus-line: rgb(15 17 37 / 0.12);
     --card-shadow: 0 1px 2px rgb(15 17 37 / 0.04), 0 8px 24px rgb(15 17 37 / 0.05);
     --lift-shadow: 0 1px 2px rgb(15 17 37 / 0.06), 0 18px 48px rgb(15 17 37 / 0.16);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -44,6 +47,9 @@
         --green-soft: #122a1f;
         --blue-soft: #0f2230;
         --warm-soft: #2c220d;
+        --plus-background: var(--violet-soft);
+        --plus-copy: var(--ink-soft);
+        --plus-line: var(--line);
         --chip: var(--acid);
         --on-chip: var(--night);
         --hover: rgb(255 255 255 / 0.08);
@@ -427,14 +433,6 @@ picture {
     mask: url("/logo-plus-ink.svg") center / contain no-repeat;
 }
 
-.buff-plus-raised {
-    display: inline-block;
-    block-size: 0.6em;
-    inline-size: 0.642em;
-    vertical-align: 0.16em;
-    margin-inline-start: 0.03em;
-}
-
 /* ---------- Small things grid ---------- */
 
 .more {
@@ -497,8 +495,8 @@ picture {
     margin: 0 8px 8px;
     padding: clamp(1.5rem, 4vw, 3rem);
     border-radius: calc(var(--sheet-radius) - 8px);
-    background: #f4f2ff;
-    color: var(--night);
+    background: var(--plus-background);
+    color: var(--fg);
 }
 
 .plus-heading {
@@ -513,7 +511,7 @@ picture {
 }
 
 .plus p {
-    color: rgb(15 17 37 / 0.68);
+    color: var(--plus-copy);
     line-height: 1.6;
 }
 
@@ -525,7 +523,7 @@ picture {
 .plus-features {
     display: grid;
     gap: 2rem;
-    border-top: 1px solid rgb(15 17 37 / 0.12);
+    border-top: 1px solid var(--plus-line);
     padding-block-start: 2rem;
 }
 
@@ -592,7 +590,7 @@ picture {
     block-size: 2.75rem;
     border-radius: 0.875rem;
     background: rgb(115 97 255 / 0.1);
-    color: var(--night);
+    color: inherit;
 }
 
 .plus-no-ads {
@@ -600,7 +598,7 @@ picture {
     align-items: center;
     gap: 1rem;
     padding-block-start: 1.5rem;
-    border-top: 1px solid rgb(15 17 37 / 0.12);
+    border-top: 1px solid var(--plus-line);
 }
 
 .plus-no-ads h3 {
@@ -621,8 +619,8 @@ picture {
 }
 
 .plus-subscribe .pill {
-    background: var(--night);
-    color: var(--acid);
+    background: var(--chip);
+    color: var(--on-chip);
 }
 
 .plus .fine {
