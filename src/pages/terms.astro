@@ -3,61 +3,81 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 
 const sections = [
   {
-    title: "1. Agreement",
+    title: "Agreement",
     body: "These Terms of Service govern your use of the Buff nutrition tracking app and related services on iOS and Android, provided by SpacemanCodes LTD. By creating an account, using Buff, or purchasing Buff Plus, you agree to these terms and the applicable Apple App Store or Google Play terms.",
   },
   {
-    title: "2. App purpose",
-    body: "Buff is provided to help you log meals, scan food barcodes, track calories and macronutrients, and monitor related progress information. It is a tracking tool only.",
+    title: "Eligibility",
+    body: "You must be at least 13 to use Buff. If you are below the age at which you can agree to these terms or consent to data processing in your country, a parent or guardian must provide any authorization required by law. Purchases must also meet the age and authorization requirements of your app store.",
   },
   {
-    title: "3. No medical advice",
-    body: "Buff does not provide medical, nutritionist, dietitian, fitness, or clinical advice. You are responsible for deciding whether the information in the app is suitable for you. Speak with a qualified professional before making health decisions that require professional guidance.",
+    title: "App purpose",
+    body: "Buff helps you log meals, search foods, scan barcodes and nutrition labels, track calories and macronutrients, import or log workouts, record body measurements and progress photos, and set meal and supplement reminders. Calculated targets and Quick Actions meal suggestions are tracking aids based on the information available to the app. You choose whether to use or save them.",
   },
   {
-    title: "4. Accounts and your responsibility",
-    body: "You are responsible for keeping your account and device secure, providing accurate account information, reviewing the information you enter or receive, and using Buff lawfully. You must not misuse, reverse engineer, interfere with, or attempt to disrupt Buff or its related services.",
+    title: "No medical advice",
+    body: "Buff does not provide medical, nutritionist, dietitian, fitness, or clinical advice, diagnose conditions, or prescribe treatment. Calorie targets, energy expenditure, food information, and progress calculations can be inaccurate and do not guarantee a health or weight outcome. Speak with a qualified professional before making health decisions, particularly for a medical condition, pregnancy, an eating disorder, or a younger user's weight-change goals. Do not use Buff to determine medication doses or whether a food is safe for an allergy. Reminders depend on device permissions and background operation and must not be relied on for time-critical medical needs.",
   },
   {
-    title: "5. Free features and Buff Plus",
-    body: "Manual and barcode food logging, calories and macros, recipes, goals, progress, health sync, and access to your existing data remain available without Buff Plus. Buff Plus unlocks AI meal analysis and follow-up, subject to the current daily usage limit shown in the app, and includes no ads. We may update, change, suspend, or discontinue features while honoring active subscriptions and applicable law.",
+    title: "Accounts and acceptable use",
+    body: "Keep your account and device secure, provide accurate account information, and contact support if you suspect unauthorized access. Use Buff lawfully and upload only content you have the right to use. Do not access another person's data without permission, bypass subscription or usage limits, upload unlawful content, or interfere with the app or services. Restrictions on copying or reverse engineering apply only to the extent permitted by law.",
   },
   {
-    title: "6. Subscription billing and renewal",
-    body: "Buff Plus is offered as monthly and annual auto-renewing subscriptions. The monthly plan has no trial. Eligible customers may receive a seven-day introductory trial on the annual plan. The localized duration, price, taxes, and eligibility shown by Apple App Store or Google Play at purchase control your transaction. Payment is charged to your store account, and the subscription renews automatically unless you cancel it through that store before renewal. Deleting Buff or your Buff account does not cancel the subscription. Refunds and billing disputes are handled under the store's policies.",
+    title: "Free features and Buff Plus",
+    body: "Manual and barcode food logging, calories and macros, recipes, goals, progress, health sync, and access to your existing data remain available without Buff Plus. Buff Plus adds AI meal analysis, meal follow-ups, nutrition-label scanning, and no banner ads. AI requests are subject to the daily usage limits shown in the app. Online AI processing, account sync, purchases, and new food lookups need a connection; offline food packs cover only the products available in the downloaded data.",
   },
   {
-    title: "7. AI estimates",
-    body: "AI meal analysis provides estimates, not guaranteed facts or professional advice. You must review an estimate before relying on or saving it. Buff may limit AI usage to protect service availability and cost, and may temporarily suspend AI processing during outages, abuse, or safety concerns.",
+    title: "Subscription billing and renewal",
+    body: "Buff Plus is offered as monthly and annual auto-renewing subscriptions. The monthly plan has no trial. Eligible customers may receive a seven-day introductory trial on the annual plan. The duration, local price, taxes, trial eligibility, and renewal terms shown by Apple App Store or Google Play at checkout apply to your purchase. Payment is charged to your store account. A trial converts to the paid subscription shown at checkout unless you cancel before the store's deadline. Subscriptions renew automatically unless cancelled through the store before renewal. Any price change is subject to the store's notice and consent requirements and applicable law.",
   },
   {
-    title: "8. Data, sync, and connected services",
-    body: "Buff stores data on your device and, when you use a Buff account, may sync authorized records and photos to Buff's servers. Apple Health, Health Connect, connected assistants, RevenueCat, Apple, Google, AI providers, and food-data providers have their own terms and availability. Your use of those services is also subject to their terms. See the Buff Privacy Policy for details.",
+    title: "Cancellation, restores, and refunds",
+    body: "Use Manage Subscription in Buff Settings or your Apple or Google subscription settings to cancel recurring billing. Cancellation normally takes effect at the end of the current paid period; trial access follows the store's displayed terms. Deleting the app or your Buff account does not cancel a subscription. Use Restore Purchases if an existing purchase is not recognized. Refund requests are handled through the store where you purchased, subject to its process and your statutory rights. Contact support if you need help. Nothing in these terms removes any cancellation, cooling-off, refund, or other consumer right that applies by law.",
   },
   {
-    title: "9. Account deletion",
-    body: "You may export or delete your Buff account in Settings. Account deletion permanently removes the account and synced Buff data, subject to necessary security, legal, and store records. It does not cancel an App Store or Google Play subscription; use Manage Subscription first if you want to cancel recurring billing.",
+    title: "AI estimates and scanned labels",
+    body: "Buff uses the OpenAI API to estimate nutrition from meal descriptions and photos and read nutrition labels. AI may misidentify foods, omit ingredients, misread numbers or units, or calculate an incorrect portion. Review and correct results before saving or relying on them, and check the original packaging where available. A successful analysis is not a guarantee of accuracy. Buff may limit AI usage to protect service availability and temporarily suspend processing during outages, abuse, or safety concerns, subject to your subscription and consumer rights.",
   },
   {
-    title: "10. Disclaimer",
-    body: "Buff is provided on an as-is and as-available basis to the fullest extent permitted by law. We do not guarantee that the app will be uninterrupted, error-free, or that nutrition data will always be complete or accurate.",
+    title: "Your content and connected services",
+    body: "You retain your rights in the records and photos you submit. You give SpacemanCodes LTD permission to store, copy, process, and transmit that content as needed to provide the features you request, including syncing, AI analysis, and authorized assistant access. This permission does not transfer ownership. An assistant you connect may read or change records within the permissions you grant; review its actions and revoke access in Settings when needed. Disconnecting does not erase copies already held by the assistant. Apple Health, Health Connect, OpenAI, food-data providers, RevenueCat, and app stores have their own terms and availability. Buff's Privacy Policy explains how personal information is processed.",
   },
   {
-    title: "11. Limitation of liability",
-    body: "To the fullest extent permitted by law, SpacemanCodes LTD will not be liable for indirect, incidental, special, consequential, or punitive losses arising from your use of Buff.",
+    title: "Exports and account deletion",
+    body: "You may export or delete your Buff account in Settings, or contact support if you cannot access those controls. Export any information you want to keep before deleting your account. Account deletion removes the account and associated synced data and photos; it cannot be used to restore your records later. Buff does not maintain separate backups of account data. Deletion does not cancel a store subscription or remove copies held independently by connected providers, your exports, or device backups. See the Privacy Policy for retention details.",
   },
   {
-    title: "12. Changes to these terms",
-    body: "We may update these terms from time to time. The updated version will be identified by a new last updated date.",
+    title: "App licence",
+    body: "Buff's software, branding, and other app materials belong to SpacemanCodes LTD or their respective licensors. You may use the app for your personal use in accordance with these terms and applicable store rules. For the iOS app, Apple's Standard Licensed Application End User License Agreement applies unless a custom end-user licence agreement is provided through the App Store. These service terms do not replace mandatory provisions of the applicable app licence. Rights in your own records and photos remain yours.",
+  },
+  {
+    title: "Changes and suspension of the service",
+    body: "We may update features to maintain, secure, or improve Buff, or to meet legal requirements. We may restrict access where reasonably necessary to address a serious breach of these terms, fraud, a security risk, or a legal obligation. We will provide notice and an opportunity to resolve an issue where reasonably possible. Material changes to paid features or discontinuation remain subject to active subscription commitments, notice requirements, and any cancellation or refund rights required by law.",
+  },
+  {
+    title: "Availability and accuracy",
+    body: "We do not guarantee uninterrupted or error-free access or that nutrition data and estimates will always be complete or accurate. Third-party food databases and downloaded packs may be incomplete or out of date. To the extent permitted by law, Buff is provided on an as-is and as-available basis. This does not limit any statutory requirement that paid digital content or services be of satisfactory quality, fit for purpose, as described, or supplied with reasonable care and skill, where those rights apply.",
+  },
+  {
+    title: "Liability and consumer rights",
+    body: "We are responsible for loss or damage that is a foreseeable result of our breach of these terms or failure to use reasonable care and skill. Buff is supplied for personal use, and to the extent permitted by law we do not accept liability for business losses, such as lost profits or business opportunities. Nothing in these terms excludes or limits liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, or any liability or consumer right that cannot lawfully be excluded or limited.",
+  },
+  {
+    title: "Disputes and applicable law",
+    body: "Contact support@usebuff.app so we can try to resolve a complaint. These terms are governed by the law of England and Wales, subject to any mandatory consumer protections in your country of residence. Nothing in these terms prevents you from bringing a claim in a court available to you under applicable consumer law.",
+  },
+  {
+    title: "Changes to these terms",
+    body: "We may update these terms as Buff or legal requirements change. We will update the last updated date and notify you of material changes through the app or another appropriate channel before they take effect where required. Changes do not retrospectively remove rights you have already acquired. If you do not accept a material change, you may stop using Buff and cancel renewal, without losing any remedy available under applicable law.",
   },
 ];
 ---
 
 <LegalLayout
   title="Terms of Service - Buff"
-  description="Terms of Service for Buff on iOS and Android, including Buff Plus subscriptions and AI meal analysis."
+  description="Terms for Buff on iOS and Android, covering Buff Plus billing, cancellation, AI meal and label analysis, data, and consumer rights."
   heading="Terms of Service"
-  summary="Last updated August 29, 2026. These terms set out the conditions that apply when you use Buff and Buff Plus."
+  summary="Last updated December 7, 2026. These terms set out the conditions that apply when you use Buff and Buff Plus."
   contactIntro="For questions about these terms or Buff Plus billing, email "
   sections={sections}
 />

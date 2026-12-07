@@ -3,61 +3,93 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 
 const sections = [
   {
-    title: "1. Scope",
-    body: "This Privacy Policy explains how SpacemanCodes LTD handles information when you use the Buff nutrition tracking app on iOS or Android, create a Buff account, use Buff's online services, or visit the Buff website.",
+    title: "Who is responsible for your information",
+    body: "SpacemanCodes LTD is the data controller responsible for personal information processed through the Buff nutrition and workout tracking app on iOS and Android, Buff accounts and online services, and the Buff website. Contact us at support@usebuff.app about this policy or your data.",
   },
   {
-    title: "2. Information Buff handles",
-    body: "Buff handles the information you choose to provide, including your name, email address, account credentials, meals, calories, macronutrients, recipes, goals, workouts, body measurements, progress photos, app preferences, meal photos and notes submitted for AI analysis, and support communications. Buff also processes device, app, security, and diagnostic information needed to authenticate requests, prevent abuse, and operate the service.",
+    title: "Information Buff handles",
+    body: "Buff handles the information you provide: name, email address, account credentials, timezone, meals, calories, macronutrients, custom foods, recipes, goals, workouts and notes, weight, body fat, body measurements, progress photos, and preferences such as reminders and marketing-email choices. Your body profile may include age, sex, height, activity level, and target weight or body fat. AI features process meal descriptions, meal or nutrition-label photos, corrections, and generated results. We also handle support communications, subscription information, account-linked usage events, and device and request information needed for authentication, security, and service operation.",
   },
   {
-    title: "3. Local storage and account sync",
-    body: "Buff keeps your tracking data on your device. If you create or sign in to a Buff account, the records you choose to sync are also stored on Buff's servers so they can be restored, used across your devices, and made available to connected assistants you authorize. Account information, AI meal-analysis drafts and photos, and progress photos are stored on Buff's servers when you use those features.",
+    title: "Local storage and account sync",
+    body: "Buff keeps tracking data on your device. When you sign in, account sync also sends tracking records and supported preferences to Buff's servers so they can be restored and used across your devices. This includes imported workouts and body-profile information where present in synced records. Account information, AI drafts, saved meal photos, and progress photos are also processed on our servers when you use those features. Offline logging does not prevent records from syncing later when you reconnect.",
   },
   {
-    title: "4. Apple Health and Health Connect",
-    body: "If you connect Apple Health or Android Health Connect, Buff may read the workout and energy information you authorize so it can display and log activity in the app. Health permissions are controlled by your device settings and can be revoked at any time. Buff does not use health data for advertising or sell it.",
+    title: "Health information and permissions",
+    body: "Body profiles, measurements, nutrition records, and workouts may reveal health information. Where this is special-category personal data, we rely on your explicit consent to process it. If you connect Apple Health or Android Health Connect, Buff reads the workout and energy information you permit to display and log activity. Imported records may sync with your Buff account. You can revoke health access in device settings and withdraw consent by contacting us. Disconnecting prevents future imports; it does not delete previously imported records. You can delete those records or your account separately. Buff does not use health data for advertising or sell it.",
   },
   {
-    title: "5. AI meal analysis",
-    body: "When you request AI meal analysis, Buff sends the meal photos, notes, and follow-up corrections you provide to Buff's server and an AI service provider to generate a nutrition estimate. The estimate may be inaccurate and should be reviewed before you save it. Analysis drafts expire unless you confirm them; confirmed meal photos remain available with your saved meal until you delete the meal or your account.",
+    title: "AI meal analysis and nutrition-label scanning",
+    body: "When you request an AI estimate or scan a nutrition label, Buff sends your submitted photos or description to our server and the OpenAI API. Meal follow-ups send the correction, current estimate, and associated meal photos. Results can be inaccurate; review the food, serving size, units, and nutrition values before saving. Buff stores meal photos with the analysis, but does not retain nutrition-label images as saved meal photos. Drafts expire after 24 hours; expired photos are removed by the daily cleanup, and expired or cancelled analysis records are scheduled for removal after a further two days. Confirmed analyses and meal photos remain until you delete the associated meal or your account. OpenAI's API data is not used for model training by default. OpenAI may retain API content for abuse monitoring for up to 30 days by default, with exceptions for safety or legal requirements; other retention can depend on the API feature and account settings. Deleting data in Buff does not itself delete copies retained by OpenAI.",
   },
   {
-    title: "6. Food lookup and connected assistants",
-    body: "When you scan a barcode or search for food, Buff sends the barcode or search terms needed to retrieve matching product information from food-data providers. If you connect a compatible AI assistant, it can access or change only the Buff data and actions you authorize, and you can revoke that connection in Buff settings.",
+    title: "Food lookup and offline packs",
+    body: "Food searches and barcode lookups use downloaded or cached data where available. Online requests send the barcode or search terms and locale to Buff's server, which may retrieve results from Open Food Facts. Downloading an offline food pack sends the selected country and normal network request information to the service delivering it. A downloaded pack can answer matching searches and scans on your device. Loading product images can also disclose normal request information, such as your IP address, to the image host.",
   },
   {
-    title: "7. Subscriptions and RevenueCat",
+    title: "Connected assistants",
+    body: "Connecting an assistant such as ChatGPT, Claude, or Gemini authorizes access to the Buff records and actions shown during connection. Depending on the permissions granted, this can include reading health-related records and photos, creating or changing records, or exporting data. We process connection details and authorization records to manage access. You can revoke the connection in Buff settings. Revocation stops future access through that connection; information already received by the assistant is subject to its provider's retention and privacy controls.",
+  },
+  {
+    title: "Sign-in, reminders, and suggestions",
+    body: "If you sign in with Apple or Google, Buff receives the provider's account identifier, email address, and available profile information to create or authenticate your account. Buff does not receive your Apple or Google password. Camera and photo access is used for the images you choose to capture or upload. Meal and supplement reminders are scheduled on your device using your reminder settings and relevant logged-meal information; notification previews may be visible on your lock screen. Quick Actions uses meal history on your device to suggest meals you regularly log. These suggestions and calorie calculations are optional tracking aids for you to review.",
+  },
+  {
+    title: "Subscriptions and RevenueCat",
     body: "Buff uses RevenueCat to manage Buff Plus subscriptions purchased through Apple App Store or Google Play. Buff sends RevenueCat a server-generated pseudonymous customer identifier and receives purchase, product, entitlement, store, expiration, refund, and subscription-management metadata. RevenueCat does not receive your Buff password, meal log, meal photos, or health records from Buff. Apple or Google processes your payment information; Buff does not receive or store your full card details or store receipt tokens.",
   },
   {
-    title: "8. Advertising, consent, and AdMob",
-    body: "Buff shows Google AdMob banner ads only to users who are not entitled to Buff Plus. The Google Mobile Ads SDK and Google's User Messaging Platform may process an IP address (which can be used to estimate general location), device and advertising identifiers where available, app launches and ad interactions, and SDK diagnostic information for advertising, analytics, fraud prevention, and consent management. Google presents and stores privacy choices where required, and Buff provides an Ad privacy choices action in Settings when Google requires one. Buff requests non-personalized ads for users aged 13 to 17, users whose age is unavailable, and iOS users who deny or restrict tracking. Buff does not send AdMob your name, email address, Buff account or RevenueCat identifier, subscription metadata, meals, nutrition, workouts, body profile, photos, or health data.",
+    title: "Advertising, consent, and AdMob",
+    body: "Buff shows Google AdMob banner ads only to users who are not entitled to Buff Plus. The Google Mobile Ads SDK and Google's User Messaging Platform may process an IP address (which can be used to estimate general location), device and advertising identifiers where available, app launches and ad interactions, and SDK diagnostic information for advertising, analytics, fraud prevention, and consent management. Google presents and stores privacy choices where required, and Buff provides an Ad privacy choices action in Settings when Google requires one. Buff requests non-personalized ads for users aged 13 to 17, users whose age is unavailable, and iOS users who deny or restrict tracking. Non-personalized ads can still use identifiers or local storage for frequency capping, fraud prevention, and reporting, subject to applicable consent requirements. Buff does not send AdMob your name, email address, Buff account or RevenueCat identifier, subscription metadata, meals, nutrition, workouts, body profile, photos, or health data.",
   },
   {
-    title: "9. Service providers and website analytics",
-    body: "Buff relies on service providers for hosting, authentication, email delivery, AI processing, food lookup, subscription management, and security. The Buff website uses privacy-focused aggregate analytics to understand page visits. These providers process information only as needed to supply their services and may operate in countries outside the United Kingdom, subject to their safeguards and applicable law.",
+    title: "App usage measurement",
+    body: "For signed-in accounts, Buff records event names, unique event identifiers, and timestamps linked to your account. Examples include completing onboarding, adding or repeating a meal, logging a workout or progress entry, viewing subscription plans, successful AI analysis, and subscription changes. We use these events to understand feature use and improve Buff. Event payloads do not contain meal contents, nutrition values, photos, or body measurements, but the event names can reveal that you used a tracking feature. These are account-linked records, not anonymous website analytics, and are included in account exports and removed when your account is deleted.",
   },
   {
-    title: "10. Retention and your controls",
-    body: "You can edit or delete local records in Buff, disconnect health services or connected assistants, export your account data, and delete your Buff account from Settings. Account deletion removes the account and synced Buff data, but it does not cancel an App Store or Google Play subscription; cancel that separately through Manage Subscription before deleting the account. Store and payment providers may retain purchase records as required by law. Device backups may retain local data according to your platform settings.",
+    title: "Website analytics",
+    body: "The Buff website uses Pirsch to measure visits without analytics cookies. Pirsch processes request information, including IP address and browser information, to generate a site-specific identifier that changes daily. Its visit statistics include page paths, referrers, campaign parameters, approximate location, browser, device type, and screen size. Pirsch states that it does not store raw IP addresses or identify visitors across unrelated websites. Website hosting also processes normal network requests to deliver and secure pages.",
   },
   {
-    title: "11. No sale of personal information",
+    title: "Email and support",
+    body: "We use your email address for account verification, password resets, support, and necessary service communications. Your account settings include an Allow marketing emails preference for product news and offers. You can turn it off in Settings or contact support to object to marketing. Turning off marketing does not stop necessary account and security messages. Avoid sending passwords, payment-card details, or unnecessary health information in support requests.",
+  },
+  {
+    title: "Why we process information",
+    body: "Under UK data protection law, we rely on performance of our contract with you for account access, syncing, requested food and AI services, and subscription administration. We rely on legitimate interests in securing and operating Buff, preventing abuse, responding to support requests, and understanding feature and website use to improve the service, subject to your rights. We rely on consent where required for advertising, device storage or access, marketing, and optional processing. For special-category health data we additionally rely on explicit consent. We may process information to comply with legal obligations. Withdrawing consent does not affect processing already carried out lawfully; features requiring that information may stop working. You can use the website without providing tracking records, but account and online features need the information necessary to provide them.",
+  },
+  {
+    title: "Recipients and international processing",
+    body: "Buff uses providers for hosting, storage, email delivery, authentication, AI, food data, subscription management, advertising, analytics, and security. Providers receive the information needed for the relevant service; advertising and store providers also process information under their own policies. We may disclose information where required by law or necessary to establish or defend legal claims. Providers may process data outside the United Kingdom, including in the United States, where data-protection rules can differ. Contact support@usebuff.app for information about processing locations and the transfer safeguards applicable to your data.",
+  },
+  {
+    title: "Retention, deletion, and exports",
+    body: "Account information, synced tracking records, preferences, saved photos, and account-linked usage events are retained while your account exists unless you delete the relevant records earlier. Sync deletion markers may remain to communicate deletions between devices. AI drafts follow the shorter periods described above. Support communications are kept for as long as needed to resolve the request and related disputes or legal obligations. Buff does not maintain separate backups of account data. You can export or delete your account in Settings; contact support if you cannot access it. Account deletion removes your account and associated synced data and photos, but does not cancel store subscriptions or delete data held independently by connected assistants or other providers. Cancel recurring billing through Manage Subscription. Local exports and device backups you control may remain after deletion.",
+  },
+  {
+    title: "Your privacy rights",
+    body: "Depending on the law that applies, you may request access to your personal information, correction, erasure, restriction, or a portable copy, and object to processing based on legitimate interests. You can object to direct marketing at any time and withdraw consent where we rely on it. Email support@usebuff.app to exercise these rights. We may need to verify your identity and normally respond within one calendar month, subject to lawful extensions or exceptions. You may complain to the UK Information Commissioner's Office at ico.org.uk/make-a-complaint/ or your local data-protection authority. Buff's tracking estimates and meal suggestions are not decisions intended to produce legal or similarly significant effects about you.",
+  },
+  {
+    title: "Children and younger users",
+    body: "Buff is intended for people aged 13 and over. Where local law requires a higher age or parental authorization for consent, that requirement applies. If you believe a child has provided personal information without the required authorization, contact support so we can investigate and remove it where appropriate. Advertising restrictions for younger users are described above.",
+  },
+  {
+    title: "No sale of personal information",
     body: "SpacemanCodes LTD does not sell your personal information, nutrition log, body metrics, photos, health information, or purchase history.",
   },
   {
-    title: "12. Changes to this policy",
-    body: "We may update this Privacy Policy from time to time. The updated version will be identified by a new last updated date.",
+    title: "Changes to this policy",
+    body: "We may update this policy as Buff or legal requirements change. We will update the last updated date and bring material changes to your attention through the app or another appropriate channel. Where a new use of information requires consent, we will request it before that processing begins.",
   },
 ];
 ---
 
 <LegalLayout
   title="Privacy Policy - Buff"
-  description="Privacy Policy for Buff on iOS and Android, including accounts, advertising, consent, health connections, and subscriptions."
+  description="How Buff handles health records, OpenAI meal and label analysis, account sync, advertising, subscriptions, and your privacy rights."
   heading="Privacy Policy"
-  summary="Last updated August 31, 2026. This policy explains what information Buff uses, where it is stored, when it is shared, and the controls available to you."
+  summary="Last updated December 7, 2026. This policy explains what information Buff uses, where it is stored, when it is shared, and the controls available to you."
   contactIntro="For privacy questions, data requests, or account-deletion help, email "
   sections={sections}
 />
