@@ -298,6 +298,11 @@ picture {
     color: var(--ink-soft);
 }
 
+.hero-note a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .stage {
     position: relative;
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
@@ -404,17 +409,30 @@ picture {
 }
 
 .plus-tag {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.35rem;
-    margin-left: auto;
-    padding: 0.15rem 0.45rem;
-    border-radius: 0.375rem;
-    background: var(--chip);
-    color: var(--on-chip);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.buff-plus {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.buff-plus-wordmark {
+    display: block;
+    inline-size: 3.4em;
+    aspect-ratio: 1136 / 468;
+    background: currentColor;
+    mask: url("/logo-plus-ink.svg") center / contain no-repeat;
+}
+
+.buff-plus-raised {
+    display: inline-block;
+    block-size: 0.6em;
+    inline-size: 0.642em;
+    vertical-align: 0.16em;
+    margin-inline-start: 0.03em;
 }
 
 /* ---------- Small things grid ---------- */
@@ -471,60 +489,146 @@ picture {
     line-height: 1.55;
 }
 
-/* ---------- Buff+ ---------- */
+/* ---------- Buff Plus ---------- */
 
 .plus {
     display: grid;
     gap: 2rem;
-    margin-bottom: clamp(3rem, 7vw, 5rem);
-    padding: clamp(2rem, 6vw, 4rem);
-    border-radius: var(--sheet-radius);
-    background: var(--night);
-    color: var(--white);
+    margin: 0 8px 8px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: calc(var(--sheet-radius) - 8px);
+    background: #f4f2ff;
+    color: var(--night);
 }
 
-@media (min-width: 860px) {
-    .plus {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-        align-items: end;
-        gap: 4rem;
-    }
+.plus-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 3rem;
 }
 
-.plus h2 {
-    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+.plus-logo {
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
 }
 
 .plus p {
-    margin-top: 1rem;
-    max-width: 30rem;
-    color: rgb(255 255 255 / 0.68);
+    color: rgb(15 17 37 / 0.68);
     line-height: 1.6;
 }
 
-.plus ul {
+.plus-heading p {
+    max-inline-size: 34rem;
+    font-size: 1.075rem;
+}
+
+.plus-features {
     display: grid;
-    gap: 0.25rem;
+    gap: 2rem;
+    border-top: 1px solid rgb(15 17 37 / 0.12);
+    padding-block-start: 2rem;
 }
 
-.plus li {
+.plus-feature {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1.25rem;
+    min-inline-size: 0;
+}
+
+@media (min-width: 1000px) {
+    .plus-features {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .plus-feature {
+        grid-row: span 2;
+        grid-template-rows: auto 1fr;
+        grid-template-rows: subgrid;
+    }
+}
+
+.plus-copy h3 {
+    font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.85rem);
+    line-height: 1.15;
+}
+
+.plus-copy p {
+    margin-block-start: 0.75rem;
+    max-inline-size: 40rem;
+}
+
+.plus-shot-stage {
+    display: grid;
+    place-items: start center;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: rgb(115 97 255 / 0.06);
+}
+
+.plus-device {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 18.5rem;
+}
+
+.plus-screen {
+    position: absolute;
+    inset-block-start: 9.34%;
+    inset-inline-start: 4.545%;
+    display: block;
+    inline-size: 90.91%;
+    block-size: 88.46%;
+    object-fit: cover;
+    object-position: bottom;
+    border-radius: 0 0 15% 15% / 0 0 7.45% 7.45%;
+}
+
+.plus-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.875rem;
+    background: rgb(115 97 255 / 0.1);
+    color: var(--night);
+}
+
+.plus-no-ads {
     display: flex;
-    gap: 0.85rem;
-    padding-block: 0.9rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.12);
-    font-size: 1.05rem;
-    font-weight: 500;
+    align-items: center;
+    gap: 1rem;
+    padding-block-start: 1.5rem;
+    border-top: 1px solid rgb(15 17 37 / 0.12);
 }
 
-.plus li .icon {
-    margin-top: 0.15rem;
+.plus-no-ads h3 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.plus-no-ads p {
+    margin-block-start: 0.25rem;
+}
+
+.plus-subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.plus-subscribe .pill {
+    background: var(--night);
     color: var(--acid);
 }
 
 .plus .fine {
-    margin-top: 1.25rem;
+    flex: 1 1 18rem;
+    max-inline-size: 38rem;
     font-size: 0.85rem;
-    color: rgb(255 255 255 / 0.55);
 }
 
 /* ---------- Bottom band ---------- */

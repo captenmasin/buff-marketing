@@ -2,12 +2,14 @@
   "name": "buff-marketing",
   "type": "module",
   "version": "1.1.0",
+  "packageManager": "pnpm@10.12.1",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "cf:preview": "branch=$(git symbolic-ref --short HEAD) && alias=$(node scripts/preview-alias.mjs \"$branch\") && pnpm build && pnpm exec wrangler versions upload --preview-alias \"$alias\"",
     "preview": "astro preview",
     "generate-og": "node scripts/generate-og.mjs",
     "astro": "astro",
@@ -25,5 +27,11 @@
   "devDependencies": {
     "fontkitten": "^1.0.3",
     "sharp": "^0.35.6"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }

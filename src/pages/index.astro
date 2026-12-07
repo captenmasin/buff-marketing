@@ -5,6 +5,8 @@ import SiteFooter from "../components/SiteFooter.astro";
 import StoreBadges from "../components/StoreBadges.astro";
 import Feature from "../components/Feature.astro";
 import Icon from "../components/Icon.astro";
+import BuffPlus from "../components/BuffPlus.astro";
+import BrandText from "../components/BrandText.astro";
 import { appStore, description, heading, lede, origin, play } from "../lib/site.ts";
 
 const structuredData = {
@@ -48,6 +50,12 @@ const tiles = [
   { icon: "shield-check", title: "Data controls", body: "Export or delete your data, and manage connections to health apps and assistants." },
 ] as const;
 
+const plusFeatures = [
+  { icon: "camera", title: "Log a meal from a photo", body: "Take a photo of your meal and add details about what you ate. Buff Plus estimates the calories, protein, carbs and fat for you to review before saving.", shot: "meal-analysis", alt: "Buff meal review showing a chicken, rice and broccoli estimate, portion controls, calories and macros." },
+  { icon: "table", title: "Read nutrition labels", body: "Scan the nutrition label on a package to read its calories, macros and serving size. Change the portion to match how much you ate, and Buff scales the values.", shot: "nutrition-label", alt: "Buff nutrition label review showing Greek yoghurt, its serving size, calories and macros." },
+  { icon: "sparkle", title: "Refine the estimate", body: "Describe a smaller portion, an extra ingredient or something the photo missed. Ask a follow-up and review the updated estimate, or edit the nutrition values yourself.", shot: "meal-follow-up", alt: "Buff follow-up screen with a correction describing a smaller rice portion and no added oil." },
+] as const;
+
 ---
 
 <BaseLayout
@@ -62,7 +70,7 @@ const tiles = [
       <h1 id="hero-title">{heading}</h1>
       <p class="lede">{lede}</p>
       <StoreBadges />
-      <p class="hero-note">Free on iPhone, iPad and Android. Buff+ adds AI meal analysis.</p>
+      <p class="hero-note">Free on iPhone, iPad and Android. <a href="#plus"><BuffPlus /> adds AI meal analysis and removes ads.</a></p>
 
       <div class="stage">
         <picture>
@@ -101,15 +109,15 @@ const tiles = [
     </Feature>
 
     <Feature
-      id="weekly"
-      title="Review your week"
-      shot="/screenshots/weekly.webp"
-      alt="Buff Weekly roundup: 1,842 kcal daily average, a bar for each day, and macro averages."
+      id="quick-actions"
+      title="Repeat meals with Quick Actions"
+      shot="/screenshots/quick-actions.webp"
+      alt="Buff Quick Actions suggesting a regular breakfast and lunch, with calories, protein and buttons to add each meal."
       tint="--warm-soft"
       flip
     >
-      Compare your average daily calories with your target. The weekly roundup also shows days logged,
-      calories burned and average protein, carbs and fat.
+      Quick Actions suggests meals you regularly log on the same weekday.
+      Add one to today's diary, or review its foods and portions first.
     </Feature>
 
     <Feature
@@ -178,18 +186,43 @@ const tiles = [
       </div>
     </section>
 
-    <section class="plus wrap" id="plus" aria-labelledby="plus-title">
-      <div>
-        <h2 id="plus-title">Scan meals and labels with Buff+</h2>
-        <p>Use a meal photo to estimate calories and macros, or scan the nutrition label on a package. Review the results and adjust the details before saving to your diary.</p>
+    <section class="plus" id="plus" aria-labelledby="plus-title">
+      <div class="plus-heading">
+        <h2 id="plus-title"><BuffPlus class="plus-logo" wordmark /></h2>
+        <p>AI meal logging, nutrition label scanning and no ads. Available with a monthly or annual subscription.</p>
       </div>
-      <div>
-        <ul>
-          <li><Icon name="check" /> Meal photo analysis with follow-up questions</li>
-          <li><Icon name="check" /> Nutrition label scanning</li>
-          <li><Icon name="check" /> No ads</li>
-        </ul>
-        <p class="fine">Subscribe in the app. Manage or cancel any time through the App Store or Google Play.</p>
+      <div class="plus-features">
+        {plusFeatures.map((feature) => (
+          <div class="plus-feature">
+            <div class="plus-copy">
+              <h3>{feature.title}</h3>
+              <p><BrandText text={feature.body} /></p>
+            </div>
+            <div class="plus-shot-stage">
+              <div class="plus-device">
+                <picture>
+                  <source srcset="/screenshots/add-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img class="phone" src="/screenshots/add.webp" alt="" aria-hidden="true" width="880" height="1820" loading="lazy" decoding="async" />
+                </picture>
+                <picture>
+                  <source srcset={`/screenshots/${feature.shot}-dark.webp`} media="(prefers-color-scheme: dark)" />
+                  <img class="plus-screen" src={`/screenshots/${feature.shot}.webp`} alt={feature.alt} width="780" height="1720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="plus-no-ads">
+        <span class="plus-icon"><Icon name="check" /></span>
+        <div>
+          <h3>No ads</h3>
+          <p>Your <BuffPlus /> subscription also removes banner ads throughout the app.</p>
+        </div>
+      </div>
+      <div class="plus-subscribe">
+        <a class="pill" href="#get">Get <BuffPlus /></a>
+        <p class="fine">Subscribe in Buff's settings. View prices and daily AI usage limits in the app. Manage or cancel through the App Store or Google Play.</p>
       </div>
     </section>
   </main>

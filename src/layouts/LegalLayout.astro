@@ -2,6 +2,7 @@
 import BaseLayout from "./BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import BrandText from "../components/BrandText.astro";
 
 const supportEmail = "mailto:support@usebuff.app";
 
@@ -27,20 +28,20 @@ const { title, description, heading, summary, contactIntro, sections } = Astro.p
   <main id="main" class="sheet">
     <article class="legal-article">
       <h1>{heading}</h1>
-      <p class="legal-summary">{summary}</p>
+      <p class="legal-summary"><BrandText text={summary} /></p>
 
       <div class="legal-sections">
         {sections.map((section) => (
           <section class="legal-section">
-            <h2>{section.title}</h2>
-            <p>{section.body}</p>
+            <h2><BrandText text={section.title} /></h2>
+            <p><BrandText text={section.body} /></p>
           </section>
         ))}
 
         <section class="legal-section">
           <h2>Contact</h2>
           <p>
-            {contactIntro}
+            <BrandText text={contactIntro} />
             <a href={supportEmail}>support@usebuff.app</a>.
           </p>
         </section>

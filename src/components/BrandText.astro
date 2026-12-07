@@ -1,0 +1,7 @@
+---
+import BuffPlus from "./BuffPlus.astro";
+type Props = { text: string };
+const { text } = Astro.props;
+---
+
+{text.split("Buff Plus").map((part, index) => <>{index > 0 && <BuffPlus />}{part}</>)}

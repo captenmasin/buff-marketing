@@ -1,5 +1,6 @@
 ---
 import Icon, { type IconName } from "./Icon.astro";
+import BuffPlus from "./BuffPlus.astro";
 
 type Row = { icon: IconName; label: string; note?: string; plus?: boolean };
 
@@ -27,7 +28,7 @@ const { id, title, shot, alt, tint, flip = false, rows = [] } = Astro.props;
             <Icon name={row.icon} />
             {row.label}
             {row.note && <span class="note">{row.note}</span>}
-            {row.plus && <span class="plus-tag">Buff+</span>}
+            {row.plus && <BuffPlus class="plus-tag" wordmark />}
           </li>
         ))}
       </ul>

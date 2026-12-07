@@ -1,0 +1,12 @@
+---
+type Props = { class?: string; wordmark?: boolean };
+const { class: className, wordmark = false } = Astro.props;
+---
+
+<span class:list={["buff-plus", className]} role="img" aria-label="Buff Plus">
+  {wordmark ? (
+    <span class="buff-plus-wordmark" aria-hidden="true"></span>
+  ) : (
+    <span aria-hidden="true">Buff+</span>
+  )}
+</span>
