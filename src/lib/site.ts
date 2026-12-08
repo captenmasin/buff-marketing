@@ -9,4 +9,4 @@ export const description =
 export const heading = "Track food and workouts";
 
 export const lede =
-  "Log calories and macros, import workouts from Apple Health or Health Connect, and track your weight and measurements.";
+  "Buff is a free calorie, macro and workout tracker for iPhone, iPad and Android. Log meals, import workouts, and track your weight and measurements.";

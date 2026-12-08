@@ -43,11 +43,11 @@ const structuredData = {
 
 const tiles = [
   { icon: "bell", title: "Meal and supplement reminders", body: "Set reminder times for meals and supplements, and choose which days they repeat." },
-  { icon: "wifi-slash", title: "Offline barcode scanning", body: "Download your country's barcode data to scan food without an internet connection." },
-  { icon: "robot", title: "Connected assistants", body: "Connect ChatGPT, Claude or Gemini. Manage their access in Buff's settings." },
+  { icon: "wifi-slash", title: "Offline barcode scanning", body: "Download your country's barcode pack. Products included in the downloaded data can be scanned offline." },
+  { icon: "robot", title: "Connected assistants", body: "Connect ChatGPT, Claude or Gemini where custom connections are available. Manage their access in Buff's settings." },
   { icon: "moon", title: "Light and dark mode", body: "Match your device's appearance or choose a theme in Buff." },
-  { icon: "device-tablet", title: "Phone and tablet", body: "On tablets, view your daily totals and food diary side by side." },
-  { icon: "shield-check", title: "Data controls", body: "Export or delete your data, and manage connections to health apps and assistants." },
+  { icon: "device-tablet", title: "Phone and tablet", body: "On larger screens in landscape, view your daily totals and food diary side by side." },
+  { icon: "shield-check", title: "Data controls", body: "Delete your account in Buff's settings, manage health permissions, and revoke connected assistants." },
 ] as const;
 
 const plusFeatures = [
@@ -70,7 +70,7 @@ const plusFeatures = [
       <h1 id="hero-title">{heading}</h1>
       <p class="lede">{lede}</p>
       <StoreBadges />
-      <p class="hero-note">Free on iPhone, iPad and Android. <a href="#plus"><BuffPlus /> adds AI meal analysis and removes ads.</a></p>
+      <p class="hero-note"><a href="#plus"><BuffPlus /> adds AI meal analysis and nutrition label scanning, and removes ads.</a></p>
 
       <div class="stage">
         <picture>
@@ -127,15 +127,15 @@ const plusFeatures = [
       alt="Buff Add food sheet with search, barcode scan, custom food, meal photo, nutrition label and recent foods."
       tint="--violet-soft"
       rows={[
-        { icon: "magnifying-glass", label: "Search food and drinks", note: "Works offline" },
-        { icon: "barcode", label: "Scan a barcode", note: "Offline packs by country" },
-        { icon: "pencil-simple", label: "Custom foods and recipes" },
+        { icon: "magnifying-glass", label: "Search food and drinks", note: "Downloaded foods offline" },
+        { icon: "barcode", label: "Scan a barcode", note: "Cached barcodes offline" },
+        { icon: "pencil-simple", label: "Save custom foods" },
         { icon: "camera", label: "Estimate from a meal photo", plus: true },
         { icon: "table", label: "Scan a nutrition label", plus: true },
       ]}
     >
       Search for a food, scan its barcode or enter the nutrition details yourself.
-      Reuse recent foods and saved recipes when you eat them again.
+      Reuse recent foods and saved custom foods when you eat them again.
     </Feature>
 
     <Feature
@@ -151,8 +151,8 @@ const plusFeatures = [
         { icon: "chart-bar", label: "Effort, start time and duration" },
       ]}
     >
-      Import sessions from Apple Health or Health Connect, or add them in Buff.
-      Calories burned are added to your daily calorie target.
+      Connect Apple Health or Health Connect to import sessions, or log workouts in Buff.
+      Choose whether all, half or none of your workout calories are added to your daily target.
     </Feature>
 
     <Feature
@@ -188,7 +188,10 @@ const plusFeatures = [
 
     <section class="plus" id="plus" aria-labelledby="plus-title">
       <div class="plus-heading">
-        <h2 id="plus-title"><BuffPlus class="plus-logo" wordmark /></h2>
+        <h2 id="plus-title">
+          <span class="sr-only">Buff+</span>
+          <span aria-hidden="true"><BuffPlus class="plus-logo" wordmark /></span>
+        </h2>
         <p>AI meal logging, nutrition label scanning and no ads. Available with a monthly or annual subscription.</p>
       </div>
       <div class="plus-features">
@@ -222,7 +225,7 @@ const plusFeatures = [
       </div>
       <div class="plus-subscribe">
         <a class="pill" href="#get">Get <BuffPlus /></a>
-        <p class="fine">Subscribe in Buff's settings. View prices and daily AI usage limits in the app. Manage or cancel through the App Store or Google Play.</p>
+        <p class="fine">Subscribe and view prices in Buff's settings. Manage or cancel through the App Store or Google Play.</p>
       </div>
     </section>
   </main>

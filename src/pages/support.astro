@@ -3,23 +3,35 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 
 const sections = [
   {
-    title: "App support",
-    body: "Email support@usebuff.app with a description of the issue, your device platform, and the Buff app version. Do not send passwords, payment-card details, store receipts, or health information you do not want included in the support request.",
+    title: "Report a problem",
+    body: "Email support@usebuff.app with a description of the issue, whether you use iOS or Android, and your Buff app version. Do not send passwords, payment-card details, store receipts, or health information you do not want included in the support request.",
   },
   {
-    title: "Buff Plus purchases",
-    body: "Use Restore Purchases in Buff Settings if a completed App Store or Google Play purchase is not reflected in Buff. Use Manage Subscription to view, change, or cancel recurring billing through Apple or Google. Deleting Buff or your Buff account does not cancel a store subscription.",
+    title: "Restore a Buff Plus purchase",
+    body: "Open Buff Settings and use Restore Purchases if a completed App Store or Google Play purchase is not reflected in Buff. Contact support if your purchase is still not recognised.",
   },
   {
-    title: "Account and data",
-    body: "Buff Settings lets you export or delete your account, remove synced records, disconnect health services, and revoke connected assistants. Email support if you cannot access those controls.",
+    title: "Cancel Buff Plus",
+    body: "Open Buff Settings and use Manage Subscription, or open your Apple or Google subscription settings, to cancel recurring billing. Cancellation normally takes effect at the end of the current paid period; trials follow the store's displayed terms. Deleting Buff or your Buff account does not cancel a store subscription.",
+  },
+  {
+    title: "Export or delete your account",
+    body: "Contact support@usebuff.app to request an export of your account data before deleting it. To delete your account, use Delete account in Buff Settings. Account deletion removes your account and associated synced data and photos, and cannot be used to restore your records later. It does not cancel a store subscription or remove copies held by connected providers, your exports, or device backups. Email support if you cannot access the deletion control.",
+  },
+  {
+    title: "Manage connected services",
+    body: "Delete individual meals, workouts and progress entries from their screens. Use Buff's health settings to manage imports, and your device settings to revoke health permissions. Revoke connected assistants in Buff Settings. Revoking an assistant stops future access through that connection; it does not erase information the assistant has already received.",
+  },
+  {
+    title: "Use Buff offline",
+    body: "You can log food using data already on your device. Searches can use downloaded packs and foods you have logged before; barcode scans can use downloaded or cached products. Looking up foods missing from that data, AI meal analysis, nutrition-label scanning, account sync and purchases need an internet connection. Offline entries sync when you reconnect.",
   },
 ];
 ---
 
 <LegalLayout
-  title="Support - Buff"
-  description="Get help with Buff accounts, tracking, AI meal analysis, and Buff Plus subscriptions on iOS and Android."
+  title="Buff support: purchases, subscriptions and account help"
+  description="Contact Buff support, restore purchases, cancel Buff+ subscriptions, export or delete your account, and check which features work offline."
   heading="Support"
   summary="Get help with Buff on iOS and Android."
   contactIntro="Contact Buff support at "

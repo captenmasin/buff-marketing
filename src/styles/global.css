@@ -342,6 +342,9 @@ picture {
     gap: 2.5rem;
     align-items: center;
     padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.feature + .feature {
     border-top: 1px solid var(--line);
 }
 
